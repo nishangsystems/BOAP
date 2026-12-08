@@ -29,6 +29,7 @@ class AppService{
             $degree = collect(json_decode($this->api_service->degrees())->data)->where('id', $appl->degree_id)->first()??null;
             $config = Config::where('year_id', Helpers::instance()->getCurrentAccademicYear())->first();
             
+            
             // get program admins
             $admins = ProgramAdmin::first();
             if ($admins == null) {
@@ -44,9 +45,7 @@ class AppService{
                 session()->flash('error', 'Fees not set for this program. Contact school system for fee settings');
                 return back()->withInput();
             }
-
-            // dd($fees);
-
+                    
             $data['platform_links'] = [];
             
             $data['year'] = substr($appl->year->name, -4);
@@ -77,15 +76,21 @@ class AppService{
             $data['fee'] = $fees[0]??$fees;
             $data['page2'] = AdmissionLetterPage2::where('program_id', $program->id??0)->first();
             $data['start_of_lectures'] = Config::where('year_id', Helpers::instance()->getCurrentAccademicYear())->first()->start_of_lectures??'';
+            $data['reference'] = 'BUIB/AL26/ET/CED002';
             // dd($program);
             if($data['degree'] ==  null){
                 session()->flash('error', 'Program Degree Name not set');
                 return back()->withInput();
             }
             // dd($data);
-            // return view('admin.student.admission_letter', $data);
-            $pdf = Pdf::loadView('admin.student.admission_letter', $data);
-            return $pdf->download($appl->matric.'_ADMISSION_LETTER.pdf');            
+            if($appl->campus_id == 10){
+                $view = 'admin.student.admission_letter_yde';
+            }else{
+                // dd($fees);
+                $view = 'admin.student.admission_letter';
+            }
+            $pdf = Pdf::loadView($view, $data);
+            return $pdf->download($appl->matric.'_admission_letter.pdf');            
         }
     }
 

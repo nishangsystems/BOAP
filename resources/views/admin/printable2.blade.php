@@ -34,7 +34,8 @@
 
     <STYLE>
         body {
-            font-family: Arial, Helvetica, sans-serif;
+            /* font-family: Arial, Helvetica, sans-serif; */
+            font-family: 'Times New Roman', Times, serif;
             background: white;
         }
         .input-group {
