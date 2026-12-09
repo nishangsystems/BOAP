@@ -83,7 +83,7 @@ class AppService{
                 return back()->withInput();
             }
             // dd($data);
-            if($appl->campus_id == 10){
+            if(request()->filled('fr') and request('fr') == 1){
                 $view = 'admin.student.admission_letter_yde';
             }else{
                 // dd($fees);

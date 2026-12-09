@@ -120,7 +120,7 @@
         }
 
         .placeholder {
-            color: #e00000;
+            color: #000000;
             font-weight: bold;
         }
     </style>

@@ -40,6 +40,9 @@
                                 @isset($action)
                                     <a href="{{ Request::url().'/'.$appl->id }}" class="btn btn-xs btn-primary mt-1">{{ $action }}</a>
                                 @endisset
+                                @if(isset($download) and isset($adml))
+                                   <a href="{{ Request::url() }}/{{  $appl->id }}?_atn=_dld&fr=1" class="btn btn-xs btn-primary mt-1">{{ $download }} @lang('text.word_french')</a>
+                                @endif
                                 @if(isset($download))
                                    <a href="{{ Request::url() }}/{{  $appl->id }}?_atn=_dld" class="btn btn-xs btn-primary mt-1">{{ $download }}</a>
                                 @endif
