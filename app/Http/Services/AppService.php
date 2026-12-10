@@ -47,7 +47,7 @@ class AppService{
             }
                     
             $data['platform_links'] = [];
-            
+            $data['appl'] = $appl;
             $data['year'] = substr($appl->year->name, -4);
             $data['_year'] = substr($appl->year->name, 2, 2);
             // dd($data);
