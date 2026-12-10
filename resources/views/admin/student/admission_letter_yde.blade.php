@@ -7,7 +7,7 @@
         $referenceYear = $_year ?? substr((string) ($year ?? ''), -2);
         $referencePrefix = data_get($_program ?? null, 'prefix', '');
         $referenceSuffix = data_get($_program ?? null, 'suffix', '');
-        $reference = 'BUIB/AL' . $_year . '/' . ($_program->prefix??'') .'/'. ($_program->suffix??'') . ($matric_sn ?? '');
+        $reference = ($appl->campus_id==5 ? 'BUIB' : 'BUIY') .'/AL' . $_year . '/' . ($_program->prefix??'') .'/'. ($_program->suffix??'') . ($matric_sn ?? '');
         $letterDate = \Illuminate\Support\Carbon::now()->locale('fr')->translatedFormat('d F Y');
         $lectureDate = !empty($start_of_lectures)
             ? \Illuminate\Support\Carbon::parse($start_of_lectures)->locale('fr')->translatedFormat('d F Y')
@@ -35,7 +35,7 @@
 
             <div class="my-1">
                 À la suite de votre demande d’admission à
-                <b class="placeholder">{{ $institution_name ?? 'Biaka University Institute of Buea' }}</b>,
+                <b class="placeholder">{{ $institution_name ?? 'Biaka University Institute of '. ($appl->campus_id == 5 ? 'Buea' : 'Yaounde') }}</b>,
                 nous avons le plaisir de vous informer que vous êtes admis au programme de
                 <b class="placeholder">{{ $programName }}</b>, pour la session
                 <b class="placeholder">{{ $year ?? '' }}</b>. La formation se déroule à temps plein,
